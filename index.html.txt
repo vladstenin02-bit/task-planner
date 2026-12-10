@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Планировщик задач</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #9ca3af;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 14px 18px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    button {
+      padding: 14px 24px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+    }
+
+    #addTaskBtn {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    #addTaskBtn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .stats {
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      background: #eef2ff;
+      padding: 10px 16px;
+      border-radius: 50px;
+    }
+
+    .stats strong {
+      color: var(--primary);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid #f3f4f6;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .task-text {
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .toggleBtn {
+      background-color: #f9fafb;
+      color: var(--text);
+      border: 1px solid #e5e7eb;
+    }
+
+    .toggleBtn:hover {
+      background-color: #e5e7eb;
+    }
+
+    .deleteBtn {
+      background-color: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .deleteBtn:hover {
+      background-color: var(--danger);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Планировщик задач</h1>
+
+    <div class="input-group">
+      <input type="text" id="taskInput" placeholder="Что нужно сделать сегодня?" />
+      <button id="addTaskBtn">Добавить</button>
+    </div>
+
+    <div class="stats">
+      <span>Активных задач:</span>
+      <strong id="activeCount">0</strong>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
